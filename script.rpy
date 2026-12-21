@@ -6,10 +6,25 @@ define h = Character("Henry")
 image room = "quarto-porta-aberta.png"
 image room1 = "quarto-porta-fechada.png"
 
-# The game starts here.
+default carta = False
+default cachorro = False
+default café = False
+default celular = False
+default cozinhaCarta = False
+
+define fade = Fade(0.5, 0.3, 0.5 ) # , color="#ffffff"
+# leva out_time segundos para desaparecer uma tela cheia de cores, permanece nessa tela por hold_time segundos e, em seguida, leva in_time para desaparecer na nova tela.
+
+image cozinhaCarta = ConditionSwitch(
+    "cozinha-carta.jpg", "False", "cozinha-normal.jpg", "True"
+)  
+
+#para definir opções de cenario. para usar dps no momento que precisar $ "cozinha-carta" = True, antes de scene
 
 label start:
     with fade
+
+    # add música em loop aqui
 
     scene room
     #show gon at center:
@@ -31,7 +46,7 @@ label start:
 
     # Monstra um belo pão com leite na mesa. 
 
-    "Você devora o café da manhã"
+    "Você está com fome e rapidamente come o pão"
 
     v "paii, eu quero mais um paõzinho"
 
@@ -61,7 +76,11 @@ label start:
 
     "Alguns minutos depois vocês estão no trajeto da escola. Você pensa se pode voar ou escalar as paredes como os insetos. Você comenta com seu pai e ele fala de super heróis que fazem isso."
 
+
     # Mudar scene para a escola em dissolve
+
+    # add música em loop aqui
+
     
     "Na escola, você brinca com blocos de empilhar e um colega seu participa. Depois você está rabiscando o caderno enquanto a professora dá matéria. "
 
@@ -70,6 +89,9 @@ label start:
     "Você janta e depois assiste com seu pai um desenho. Cai no sono e ele te leva para cama. Ele vai embora e muitos olhos aparecem."
 
     with fade
+
+    # add música em loop aqui
+
     scene room
     p "Opa, vamos acordando. É um novo dia"
 
@@ -83,6 +105,8 @@ label start:
     p "Hm, vamos ver. Talvez possamos adotar um cachorro no futuro. Mas ver isso mais para frente, tá bom?"
 
     v "Tá bom, pai! Obrigado!"
+
+    # add música em loop aqui
 
     "Ao chegar na escola, você encontra Henry, seu amigo de classe e se aproxima dele"
 
@@ -118,6 +142,9 @@ label start:
             "Você continua chateado e irritado, mas logo percebe que devia pegar leve com ela"
             "Você se aproxima dela e diz que aceita o pedido de desculpas"
 
+    
+    # add música em loop aqui
+
     "Você volta para casa e no jantar, você conversa com seu pai sobre o que aconteceu na escola. Ele te dá conselhos sobre como lidar com situações difíceis e como ser gentil com os outros"
     p "Filho, é necessário ter paciência com as pessoas "
     p "Mas fico contente que está tudo bem agora. Fico admirando que vocês tenham se resolvido rápido."
@@ -130,12 +157,18 @@ label start:
 
     with fade
 
+    # add música agitada/sinistra em loop aqui
+
     "Você acorda com alguns rúidos e quando olha para a porta não sabe o que vê"
+    v "UM MONSTRO! PAI, SOCORRO"
+    # ruidos mais fortes talvez
     "Você fica horrorizado seu coração acelera, e você começa a tremer. A figura vai até você. Você se assusta e foge. Ele te pega"
 
     with fade 
 
     # scene médico
+    # add música em loop aqui mais suave ou esquisita
+    # add transição diferente ou manter a usual
 
     "Você acorda e percebe que está no hospital. O médico fala com seu pai você reconhece ele agora. Passando um tempo você toma comprimidos. E as manchas da sua visão vão diminuindo. Então, vocês voltam para casa" # Está silencioso. 
 
@@ -143,22 +176,32 @@ label start:
     v "Tá bom"
 
     "Você pega alguns lápis e sai rabiscando em uma folha. Faz desenhos cada vez mais coloridos. Minutos depois o lanche está pronto e vocês comem juntos"
-    p "como você está se sentindo agora, filho?"
-    v "err, bem, eu acho..."
+    p "Como você está se sentindo agora, filho?"
+    v "Err, bem, eu acho..."
+    p "Que bom..."
+    p "Olha, filho, você apresenta uma condição peculiar que afeta sua visão"
+    v "Mas vou ficar bem??"
+    p "Sim, vai ficar tudo bem. Eu estou aqui"
+    p "Descanse um pouco"
 
+    "Assim, ele segue para seu escritorio para trabalhar. Você segue assistindo desenhos até o anoitecer"
     "Mais tarde ele lê uma ele lê uma historinha para você e você cai no sono"
 
     with fade
+
+    # add música em loop aqui
 
     "É um novo dia e está ensolarado lá fora"
 
     "Você se arruma, toma café da manhã e vai para a escola"
 
+    # add música em loop aqui
+
     "Mas, seu pai fica conversando com a professora. Eles parecem preocupados."
     "Então, você observa outras crinças brincando antes da aula iniciar"
 
     v "Quero brincar também"
-    "Não muito depois você olha para a natureza proximo a você e uma crinça te chama"
+    "Não muito depois você olha para a natureza próximo a você e uma crinça te chama"
     d " Ei, o que você está fazendo aí?"
     v "Eu não sei. Estou esperando meu pai para se despedir"
     d "Você quer ver as flores comigo enquanto isso?"
@@ -174,20 +217,92 @@ label start:
             "Você fecha os olhos e adormece por alguns minutos"
             "Quando acorda, percebe que a aula acabou e todos estão saindo da sala"
             "Você ainda se sente sonolendo após a aula e ao chegar em casa, já se sente mais disposto. Assim, você fica animado para ouvir mais histórias"
+
+            # add música em loop aqui
+
             p "Filho, hoje estou muito ocupado e cansado, não vai dar para ouvir historinhas hoje, fica para a próxima"
+            "Você fica cabisbaixo com a resposta, mas aceita"
             
 
         "Prestar atenção na aula":
             "Vou tentar entender a matéria"
             "Você acaba por entender o conteúdo da aula e se com base no que aprendeu, faz uma carta para seu pai"
-            return
-            "Após as aulas, você abraça seu pai e entrega a carta. Ele fica emocionado e guarda no bolso.Em casa, ele coloca a carta extendida na geladeira"
+            
 
-    "Então, vocês jantam habitualmente e deita para dormir"
+            # add música em loop aqui
+            jump carta
 
-    # mudar para um evento especifico.
+    "Então, vocês jantam habitualmente e deitam para dormir"
 
-    with fade
+    label aniversario:
+        with fade
+
+        v "Meu aniversário está chegando!! :D"
+        v "O que será que devo pedir de aniversário?"
+        v "Tem tanta coisa que posso pedir"
+        
+        menu:
+            "Pedir um cachorro":
+                jump cachorro
+
+            "Pedir um celular":
+                jump celular
+
+    
+    label carta:
+        "Após as aulas, você abraça seu pai e entrega a carta. Ele fica emocionado e guarda no bolso. Em casa, ele coloca a carta extendida na geladeira"
+        "Então, vocês jantam habitualmente e deitam para dormir"
+
+        jump aniversario
+
+
+    label cachorro:
+        "Você levanta rapidamente e corre para procurar seu pai"
+        v "Pai! Pai! "
+        p "Bom dia, filho, levantou mais cedo"
+        v "Bom dia! É, eu estava pensando se eu posso ter um cachorro? Por favorzinho"
+        p "Você não acha que ainda é cedo para ter um cachorro?"
+        v "Não, pai. Eu consigo cuidar de um cachorrinho, por favor"
+        p "Você promete cuidar bem ao conseguir um animalzinho?"
+        v "Prometo! Vou cuidar muito bem dele"
+        p "Então, tá. Vou pensar sobre isso"
+        p "Deixa eu preparar o café da manhã"
+        "Você fica animado e vai para a sala brincar com as pelúcias"
+
+        jump café
+
+
+    label celular:
+        "Você levanta rapidamente e corre para procurar seu pai"
+        v "Paii! Paii!"
+        p "Bom dia, já está animado logo cedo"
+        v "Bom dia! Então, meu aniversário está chegando e eu estava pensando como seria bacana ter um celular"
+        p "Um celular? Que pedido inesperado"
+        p "Você não acha que é muito novo para ter um celular?"
+        v "Um pouco, mas aí eu posso jogar vários jogos e tirar fotos!"
+        p "Não sei não, tem certeza que gostaria disso?"
+        p "Você pode pedir tanta coisa, como um novo livro, brinquedos e quem sabe um vídeo game"
+
+        menu:
+            "Sim, tenho certeza":
+                v "Não estou com dúvida que seria um bom presente"
+                v "Por favor"
+                p "Hm, irei pensar no caso"
+
+            "Hm, estou em dúvida":
+                v "Talvez eu queira várias coisas..."
+                v "Não sei, são tantas opções"
+                p "Acho que já sei o que você pode querer"
+                v "O que seria?"
+                p "É uma surpresa, hehe"
+                p "Mas vai ter que esperar"
+
+
+
+    label café:
+        $"cozinhaCarta" == True
+        scene cozinha
+
 
     # This ends the game.
 
