@@ -29,7 +29,7 @@ define config.version = "1.0"
 ## Texto que é colocado na tela "Sobre" do jogo. Coloque o texto entre aspas
 ## triplas e deixe uma linha em branco entre os parágrafos.
 
-define gui.about = _p("""
+define gui.about = _p("""Créditos: Alguns efeitos de sonoros foram produzidos por u_vsz3o0hlpq de Pixabay
 """)
 
 
