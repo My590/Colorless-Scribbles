@@ -2,11 +2,22 @@ renpy.alpha renpy.geometry renpy.texture
 renpy.alpha renpy.geometry renpy.texture textshader.typewriter
 renpy.alpha renpy.texture
 renpy.alpha renpy.texture textshader.typewriter renpy.texture textshader.typewriter
+renpy.blur
+renpy.blur renpy.blur
+renpy.blur renpy.geometry
 renpy.dissolve renpy.dissolve
 renpy.dissolve renpy.geometry
 renpy.ftl
 renpy.geometry renpy.solid
 renpy.geometry renpy.texture
+renpy.geometry renpy.texture textshader.ColorSweep textshader.typewriter
+renpy.geometry renpy.texture textshader.Cthonic textshader.typewriter
+renpy.geometry renpy.texture textshader.CthonicGlitch textshader.typewriter
+renpy.geometry renpy.texture textshader.Prey textshader.typewriter
+renpy.geometry renpy.texture textshader.RedAlert textshader.typewriter
+renpy.geometry renpy.texture textshader.RedactedGlitch textshader.typewriter
+renpy.geometry renpy.texture textshader.RedactedSimple textshader.typewriter
+renpy.geometry renpy.texture textshader.Static textshader.typewriter
 renpy.geometry renpy.texture textshader.jitter
 renpy.geometry renpy.texture textshader.jitter textshader.typewriter
 renpy.geometry renpy.texture textshader.typewriter
@@ -15,4 +26,12 @@ renpy.texture
 renpy.texture renpy.texture
 renpy.texture textshader.jitter renpy.texture textshader.jitter
 renpy.texture textshader.typewriter renpy.texture textshader.typewriter
+renpy.texture textshader.typewriter textshader.ColorSweep renpy.texture textshader.typewriter textshader.ColorSweep
+renpy.texture textshader.typewriter textshader.Cthonic renpy.texture textshader.typewriter textshader.Cthonic
+renpy.texture textshader.typewriter textshader.CthonicGlitch renpy.texture textshader.typewriter textshader.CthonicGlitch
+renpy.texture textshader.typewriter textshader.Prey renpy.texture textshader.typewriter textshader.Prey
+renpy.texture textshader.typewriter textshader.RedAlert renpy.texture textshader.typewriter textshader.RedAlert
+renpy.texture textshader.typewriter textshader.RedactedGlitch renpy.texture textshader.typewriter textshader.RedactedGlitch
+renpy.texture textshader.typewriter textshader.RedactedSimple renpy.texture textshader.typewriter textshader.RedactedSimple
+renpy.texture textshader.typewriter textshader.Static renpy.texture textshader.typewriter textshader.Static
 renpy.texture textshader.typewriter textshader.jitter renpy.texture textshader.typewriter textshader.jitter

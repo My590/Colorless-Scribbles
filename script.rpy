@@ -3,6 +3,7 @@ define v = Character("Você", color="#fca729")
 define d = Character("Desconhecido")
 define h = Character("Henry")
 define b = Character("Bob")
+define l = Character("Lin")
 
 image room = "quarto-porta-aberta.png"
 image room1 = "quarto-porta-fechada.png"
@@ -10,10 +11,6 @@ image cozinha1 = "cozinha-normal.png"
 image cozinha2 = "cozinha-pai.png"
 image cozinha3 = "cozinha-pai-serio.png"
 
-#default carta = False
-#default cachorro = False
-#default café = False
-#default celular = False
 default presente = ""
 
 define config.default_textshader = 'typewriter'
@@ -21,25 +18,28 @@ define config.default_textshader = 'typewriter'
 define fade = Fade(0.5, 0.3, 0.5 ) # , color="#ffffff"
 # leva out_time segundos para desaparecer uma tela cheia de cores, permanece nessa tela por hold_time segundos e, em seguida, leva in_time para desaparecer na nova tela.
 
-#para definir opções de cenario. para usar dps no momento que precisar $ "cozinha-carta" = True, antes de scene
-
 label start:
     with fade
 
-    # add música em loop aqui
+    play music "audio/music-relax.mp3"
+    # queue music "audio/mus_smile.mp3"
+    # stop music 
+    # noloop
+    # play sound ""  efeito sonoro
 
     scene room
     #show gon at center:
-    # at right, truecenter(centro da img), left, center, right, topleft, topright, bottomleft, 
-    # bottomright
-    #    zoom 2
-    # yalign 0.5 para ajustar a img na tela
+    #   at right, truecenter(centro da img), left, center, right, topleft, topright, bottomleft, 
+    #   bottomright
+    #   zoom 2
+    #   yalign 0.5 para ajustar a img na tela - MANTER INDENTAÇÃO
+
     p "Bom dia, dorminhoco. Hora de se arrumar para a escola"
 
     v "Awn... Já vou"
 
     scene room1
-    "Você se levanta um pouco sonelento"
+    "Você se levanta um pouco sonolento"
     v "Que roupa eu coloco? Hmmm"
 
     "Você escolhe qualquer peça de roupa e vai para a cozinha"
@@ -76,12 +76,13 @@ label start:
     v "Está indo bem, pai. Estou me divertindo bastante"
     p "Maravilha. Termina e vamos para a escola, está dando a hora"
 
-    "Alguns minutos depois vocês estão no trajeto da escola. Você pensa se pode voar ou escalar as paredes como os insetos. Você comenta com seu pai e ele fala de super heróis que fazem isso."
+    scene cozinha2:
+        blur 40
+    play sound "audio/music-insect.mp3"
+    "Alguns minutos depois vocês estão no trajeto da escola. Ao olhar a natureza você pensa se pode voar ou escalar as paredes como os insetos. Você comenta com seu pai e ele fala de super heróis que fazem isso."
 
 
     # Mudar scene para a escola em dissolve
-
-    # add música em loop aqui
     
     "Na escola, você brinca com blocos de empilhar e um colega seu participa. Depois você está rabiscando o caderno enquanto a professora dá matéria. "
 
@@ -90,8 +91,6 @@ label start:
     "Você janta e depois assiste com seu pai um desenho. Cai no sono e ele te leva para cama. Ele vai embora e muitos olhos aparecem."
 
     with fade
-
-    # add música em loop aqui
 
     scene room
     p "Opa, vamos acordando. É um novo dia"
@@ -107,8 +106,6 @@ label start:
 
     v "Tá bom, pai! Obrigado!"
 
-    # add música em loop aqui
-
     "Ao chegar na escola, você encontra Henry, seu amigo de classe e se aproxima dele"
 
     v "Oi, Henry. Você tem um cachorro em casa?"
@@ -119,40 +116,50 @@ label start:
 
     h "Claro! Podemos brincar juntos com ele em um final de semana."
 
-    "Derrepente, alguém esbarra em você e você cai no chão. Você ralou o joelho e começa a chorar.."
+    "Derrepente, alguém esbarra em você e você cai no chão" 
+    # blur 40
+    with vpunch
+    "Você ralou o joelho e começou a chorar..."
+    play music "audio/music-tensão.mp3"
 
     "Você emotivo mostra a língua para a crinça que esbarrou em você. Henry te ajuda a levantar"
 
     d "Ei, cuidado por onde anda"
     "Ela revirou os olhos e saiu andando"
     
-    "Então, você decide avisar a professora. Você fica cansado e com tremores"
-    # colocar efeito de tremores
-    "Você termina de lavar o machucado e põe um curativo"
-    "De repente, a garota aparece novamente. Ela te encara."
+    "Então, você decide avisar a professora. Você fica cansado e com tremores devido a situação"
+
+    with vpunch
+    with hpunch
+
+    "Você resolve lavar o machucado e por um curativo"
+    "De repente, a garota aparece novamente. Ela te encara"
     d "Oi, me desculpa por ter esbarrado em você. Eu não queria te machucar"
-    "Você se sente confuso."
+    "Você se sente confuso"
 
     menu:
         "Aceitar o pedido de desculpas":
             v "Tudo bem, eu aceito suas desculpas"
             d "Obrigada. Eu prometo ser mais cuidadosa da próxima vez"
             "Vocês fazem as pazes e tudo volta ao normal"
+
         "Não aceitar o pedido de desculpas":
             v "Não! Você me machucou e não quero saber de você!"
             d "Sinto muito por ter te machucado. Eu não queria te magoar"
             "Você continua chateado e irritado, mas logo percebe que devia pegar leve com ela"
             "Você se aproxima dela e diz que aceita o pedido de desculpas"
+            
+    h "A professora deve ter falado com ela"
+    v "Acho que sim, assim evita problemas..."
 
-    
-    # add música em loop aqui
+    scene cozinha3
+    with dissolve
 
     "Você volta para casa e no jantar, você conversa com seu pai sobre o que aconteceu na escola. Ele te dá conselhos sobre como lidar com situações difíceis e como ser gentil com os outros"
     p "Filho, é necessário ter paciência com as pessoas "
     p "Mas fico contente que está tudo bem agora. Fico admirando que vocês tenham se resolvido rápido."
     p "Na minha época, eu não tinha essa maturidade. Facilmente eu teria me metindo em encrencas. Fico feliz que você tenha aprendido a lidar com isso"
-    p "Qualquer coisa, estou aqui sempre que precisar."
-
+    p "Qualquer coisa, estou aqui sempre que precisar"
     p "Bem, já que jantamos está na hora de dormir, bom descanso"
     v "Boa noite, papai. Até amanhã"
     p "Boa noite, filho"
@@ -160,31 +167,40 @@ label start:
     with fade
     with hpunch
     with vpunch
-    # add música agitada/sinistra em loop aqui
+    play music "audio/music-strange.mp3"
 
     "Você acorda com alguns rúidos e quando olha para a porta não sabe direito o que vê"
     v "{shader=jitter:u__duration=5.0:u__individual=1}UM MONSTRO! PAI, SOCORRO{/shader}"
-    # ruidos mais fortes talvez
-    "Você fica horrorizado seu coração acelera, e você começa a tremer. A figura vai até você. Você se assusta e foge. Você grita e chora"
+
+    play sound "audio/coração-batendo.mp3"
+
+    "Você fica horrorizado seu coração acelera, e você começa a tremer"
+    "A figura vai até você. Você se assusta e foge. Você grita e chora"
     "Ele te pega"
-    # add som de pulsão de coração
 
     with fade 
 
     # scene médico
-    # add música em loop aqui mais suave ou esquisita
-    # add transição diferente ou manter a usual
 
-    "Você acorda e percebe que está em um hospital. Um médico fala com seu pai. Você se sente cansado e confuso. Passando um tempo você toma alguns comprimidos. E as manchas da sua visão vão diminuindo. Então, vocês voltam para casa" # Está silencioso 
+    play music "audio/music-nostalgico.mp3"
+    stop sound
+
+    "Você acorda e percebe que está em um hospital. Um médico fala com seu pai"
+    p "{static} O que você acha {/static} {blackout} que ele tem {/blackout}? "
+    d "{static} Bem, acho que ele pode sofrer {/static} {blackout} de um tipo diferente de psicose {blackout}"
+    p "{static} Ele vai ficar {/static} {blackout}bem? Me diz que sim{/blackout}{static}?{/static}"
+    d "{static} Pelo que sabemos, é uma condição crônica e {/static} {blackout} pode piorar drasticamente em caso de estresse{/blackout}"
+    
+    "Você se sente cansado e confuso. Passando um tempo você toma alguns comprimidos. E as manchas da sua visão vão diminuindo. Então, vocês voltam para casa" 
 
     scene cozinha3
 
     p "Que tal você desenhar um pouco filho? Vou preparar um lanchinho"
     v "Tá bom"
-    "Você pega alguns lápis e sai rabiscando em uma folha. Você pensa no que viu, sente-se com medo.Faz desenhos cada vez mais coloridos" 
+    "Você pega alguns lápis e sai rabiscando em uma folha. Você pensa no que viu, sente-se com medo. Faz desenhos cada vez mais coloridos" 
     "Minutos depois o lanche está pronto e vocês comem juntos"
     p "Como você está se sentindo agora, filho?"
-    v "Err, bem, eu acho... Mas eu tô com medo. Pai, pq o monstro veio me pegar?"
+    v "Err, bem, eu acho... Mas eu estou com medo. Pai, pq o monstro veio me pegar?"
     p "Olha, filho, você apresenta uma condição peculiar que afeta sua visão"
     p "Assim, você acaba por ver coisas distocidas, por agora, os monstros não vão aparecer"
     v "Mas vou ficar bem??"
@@ -195,24 +211,27 @@ label start:
 
     with fade
 
-    # add música em loop aqui
     scene room
     "É um novo dia e está ensolarado lá fora"
 
     "Você se arruma, toma café da manhã e vai para a escola"
-
-    # add música em loop aqui
 
     "Mas, seu pai fica conversando com a professora. Eles parecem preocupados."
     "Então, você observa outras crinças brincando antes da aula iniciar"
 
     v "Quero brincar também"
     "Não muito depois você olha para a natureza próximo a você e uma crinça te chama"
+
+    play music "audio/music-relax.mp3"
+
     d " Ei, o que você está fazendo aí?"
     v "Eu não sei. Estou esperando meu pai para se despedir"
     d "Você quer ver as flores comigo enquanto isso?"
     v "Claro"
-    "Ela sai na frente e você a segue logo atrás. E acham flores das mais diversas cores, azuis, vermelhas, amarelas. Vocês ficam tocando e admirando"
+    d "E qual é o seu nome?"
+    v "Finn, e o seu?"
+    l "Lin"
+    "Ela sai na frente e você a segue logo atrás. E acham flores das mais diversas cores, azuis, vermelhas, amarelas. Vocês ficam admirados"
     "Mas o tempo passa e a professora chamam vocês para a sala de aula"
     "Você então corre para se despetir de seu pai"
     "Você presta atenção na aula, mas você acha que é entendiate. Então, começa a rabiscar em seu caderno"
@@ -223,9 +242,6 @@ label start:
             "Você fecha os olhos e adormece por alguns minutos"
             "Quando acorda, percebe que a aula acabou e todos estão saindo da sala"
             "Você ainda se sente sonolendo após a aula e ao chegar em casa, já se sente mais disposto. Assim, você fica animado para ouvir mais histórias"
-
-            # add música em loop aqui
-
             p "Filho, hoje estou muito ocupado e cansado, não vai dar para ouvir historinhas hoje, fica para a próxima"
             "Você fica cabisbaixo com a resposta, mas aceita"
             
@@ -234,8 +250,6 @@ label start:
             "Vou tentar entender a matéria"
             "Você acaba por entender o conteúdo da aula e se com base no que aprendeu, faz uma carta para seu pai"
             
-
-            # add música em loop aqui
             jump carta
 
     "Então, vocês jantam habitualmente e deitam para dormir"
@@ -303,7 +317,7 @@ label start:
         v "Não, daqui pouco eu tomo"
         p "Não vai esquecer, viu"
 
-        "O tempo passa. E na escola, a professora fala de um projeto de jardim. E vocês vão plantar mudas de plantas. As crianças se divertem. Acham algumas largatas, mudas já plantadas e borboletas."
+        "O tempo passa. E na escola, a professora fala de um projeto de jardim. E vocês vão plantar mudas de plantas. As crianças se divertem. Acham algumas lagartas e mudas já plantadas"
 
         "No caminho de casa"
         v "Pai, você não sabe, fiquei plantando pequenas mudas de plantas"
@@ -317,7 +331,7 @@ label start:
 
         "É uma pelúcia... Mas diferente. Ele fica com olhos vermelhos. E fica maior. É assustador. Você fica agitado, com o coração batendo e a visão piorando. Você começa a soar frio"
 
-        # música sombria
+        play music "audio/music-strange.mp3"
 
         menu:
             "Fingir dormir":  
@@ -336,8 +350,8 @@ label start:
                 p "O que aconteceu? Tá tudo bem?"
                 "Ele fica visivelmente preocupado. E você começa a chorar"
                 v "{shader=jitter:u__duration=5.0:u__individual=1} Ali, era um monstro. Ele é assustador {/shader}"
-                v "{shader=jitter:u__duration=5.0:u__individual=1} Tira ele daqui, tira ele"
-                p "O Sr. Estrela? Vou levar ele {/shader}"
+                v "{shader=jitter:u__duration=5.0:u__individual=1} Tira ele daqui, tira ele{/shader} "
+                p "O Sr. Estrela? Vou levar ele"
                 v "{shader=jitter:u__duration=5.0:u__individual=1}Pai, não vai embora{/shader}"
                 p "Não vou a lugar algum. Você vai dormir comigo"
                 p "Calma, vai passar"
@@ -347,6 +361,9 @@ label start:
 
     label sabado:
         with fade 
+
+        play music "audio/music-start.mp3"
+
         "Você acorda sonoleto e meio cansado"
         v "Finalmente sábado!"
         v "Está próximo, enfim"
@@ -368,7 +385,6 @@ label start:
         v "O que é?"
         p "Pizza!"
         v "Oba! Pizza! Pizza!"
-
         p "E os desenhos? Como tem indo?"
         v "Ah, tenho desenho às vezes nas aulas e em casa"
         v "Mas ainda quero desenhar mais"
@@ -377,11 +393,11 @@ label start:
 
         "Vocês terminam de jantar e vão deitar para dormir"
 
-        v "Ainda sinto um pouco de medo de algo acontecer, mas acho que vai ficar tudo bem"
+        v "Ainda sinto um pouco de medo de algo acontecer na hora de dormir, mas acho que vai ficar tudo bem"
 
         with fade
-
-        #  Som de aniversario
+        play music "audio/music-aniversario.mp3"
+        
         p "Parabéns para você, nessa data querida, muitos anos de vida!"
         p "Como está meu aniversariante?"
         v "Estou feliz :D"
@@ -395,6 +411,8 @@ label start:
     label presente_cachorro:
         with dissolve
         # scene celular
+        play music "audio/music-start.mp3"
+
         v "UAU"
         v "Não acredito! É um cachorrinho"
         v "Era tudo que eu queria!"
@@ -403,7 +421,7 @@ label start:
         p "Também te amo, filho"
         p "E então? Já pensou em um nome?"
         v "Que tal, Bob?"
-        p "É um é um bom nome"
+        p "É um bom nome"
         p "Então, Bob, bem-vindo a família"
         b "Au au"
         "Então, riram juntos"
@@ -413,13 +431,152 @@ label start:
         p "Depois vamos comprar uma coleira com seu nome, Bob"
         p "Aproveitando, vamos comer um pouco"
         p "Já preparei o pote de ração do Bob"
+        "Você desce com pressa as escadas"
+        v "Nossa, a decoração está fascinante" 
+        "Bob acompanha seu andar pela casa"
+        p "Temos algumas opções. Escolha sabiamente"
+        p "Você preferete de café da manhã doce ou salgado?"
+
+        menu:
+            "Doce":
+                p "Certo, temos cookies de chocolate"
+                p "Quantos você quer?"
+                v "Três! Depois eu como mais, ao longo do dia"
+                p "Espertinho"
+                "Depois de muita alegria comendo doces, ambos ficam satisfeitos"
+                
+                if presente == "cachorro":
+                    jump festaBob
+                else:
+                    jump festa
+
+
+            "Salgado":
+                p "Então, temos torta de frango"
+                p "Você quer um ou dois pedaços?"
+                v "Dois! Acho que é o suficiente para eu ficar safisfeito"
+                p "Certo, aqui está"
+                "Depois de bons momentos vocês terminam de se alimentar"
+                if presente == "cachorro":
+                    jump festaBob
+                else:
+                    jump festa
+
+    label festaBob:
+        with dissolve
+
+        v "Pai, alguém mais vai vir?"
+        p "Olha, porque não vamos fazer uma competição? "
+        v "Uma competição?"
+        p "Sim, vamos desenhar"
+        p "Quem desenhar o Bob primeiro, ganha"
+        p "Com direito a maior parte do bolo de aniversário"
+        v "Hmm, aceito! Vamos começar"
+
+        "Então, vocês pegam lapís e borracha"
+
+        p "3...2...1!"
+        "Rabiscam e rabiscam por alguns minutos"
+        v "TERMINEI!"
+        p "Deixe-me ver como está essa obra de arte"
+
+        with dissolve 
+        # Mostra img
+
+        p "Espera, isso não é um desenho. É uma foto do Bob de tão bonito"
+        v "Obrigada, pai"
+        v "Agora que tenho metade do bolo, posso levar para a escola?"
+        v "Quero compartilhar com meus amigos"
+        p "Claro que pode"
+        v "Oba!"
+
+        p "Achei uma ótima ideia, filho"
+        p "E agora que temos um novo membro na fámilia, ele pode dormir no seu quarto"
+        #Continuar: comer bolo e assistir um filme
+        
+    label festa:
+        with dissolve
+
+        p "Filho, antes de comermos bolos e outros doces"
+        p "Qual desejo você faria na hora de sobrar a vela?"
+        v "Não sei...Deixe-me pensar"
+        v "...Acho que seria para essa condição dos meus olhos, ser curada"
+        p "Isso ainda te assusta, não é?"
+        p "Bem... Quando algo te assutar, como os monstros pode chamar por mim, mas se possível tente combater eles, mande-os embora"
+        p "Você é forte, eles vão ter medo de você"
+        v "Mas dá muito medo"
+        v "Eles são assustadores"
+        p "Eu sei, mas vai ficar tudo bem"
+        v "Certeza?"
+        p "Sim, vamos fazer com que fique tudo bem"
+
+        p "Agora, para relaxar, vamos assistir um pouco"
+        p "Esse filme que lançou é muito bom"
+        p "Vamos assistir"
+        "No meio de tanta ação, você adormece"
+        # Blur
+        "Mas no fim, estão ambos roncando"
+        "Seu pai acorda no susto, suando. Era um pesadelo"
+        "De qual tipo? Bem, eram doces lembranças do nascimento de Finn, mas algo deu errado"
+        "Ele ainda lembrava dela, sua mãe. Querida Elen..."
+        with fade
+
+        # 
 
     # Comentar de parentes, decorações e por o Bob para dormir com o protagonista, dps contar aos colegas de classe sobre o presente
+
     label  presente_celular:
         with dissolve
-        # Desenvolver esse rumo: Aprendendo a mexer num cell
-        p ""
+        play music "audio/music-start.mp3"
 
+        # Desenvolver esse rumo: Aprendendo a mexer num cell
+
+        v "QUE INCRÍVEL!"
+        v "Não acredito. Achei que não iria receber"
+        p "Não é o modelo mais recente, mas ainda está na moda"
+        v "Sem problemas, é o que eu mais queria"
+        "Você abraça forte seu pai"
+        p "Opa, fico feliz que gostou"
+        p "Como vai aproveitar seu presente?"
+        v "Já sei! Já podemos tirar uma foto para marcar esse momento!"
+        "Seu pai gasta uns minutos te ensinando a ligar e configurar o dispositivo"
+        p "Prontinho, tire a foto"
+        v "Tô ajustando o ângulo. Pronto! Foto tirada"
+        v "Vamos tirar outras! Faça uma careta!"
+        v "Agora, vou gravar como está sendo meu dia"
+        v "Quero lembrar disso para sempre"
+        p "Bem, antes de fazer um diário digital, precisamos comer"
+        "Vocês descem as escadas em direção a cozinha"
+        p "Agora, você tem escolher com cuidado, o que você prefere"
+        p "O prato servido do dia será salgado ou doce?"
+
+        menu:
+            "Doce":
+                p "Certo, temos cookies de chocolate"
+                p "Quantos você quer?"
+                v "Três! Depois eu como mais, ao longo do dia"
+                p "Espertinho"
+                "Depois de muita alegria comendo doces, ambos ficam satisfeitos"
+                
+                if presente == "cachorro":
+                    jump festaBob
+                else:
+                    jump festa
+
+
+            "Salgado":
+                p "Então, temos torta de frango"
+                p "Você quer um ou dois pedaços?"
+                v "Dois! Acho que é o suficiente para eu ficar safisfeito"
+                p "Certo, aqui está"
+                "Depois de bons momentos vocês terminam de se alimentar"
+                if presente == "cachorro":
+                    jump festaBob
+                else:
+                    jump festa
+        
+        
+    
     # This ends the game.
 
     return
