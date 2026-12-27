@@ -42,11 +42,6 @@ label start:
 
     scene room
 
-    #show gon at center:
-    #   at right, truecenter(centro da img), left, center, right, topleft, topright, bottomleft, 
-    #   bottomright
-    #   zoom 2
-    #   yalign 0.5 para ajustar a img na tela - MANTER INDENTAÇÃO
     p "Bom dia, dorminhoco. Hora de se arrumar para a escola"
     v "Awn... Já vou"
 
@@ -641,22 +636,23 @@ label start:
         show filtro
         p "O café já está pronto"
         p "Não esquece de tomar o remedio e pegar os bolos para seus amigos"
-        v "Não se preocupe, já guardei tomei o remedio"
-        
-        "Então, terminam tudo e saem para a escola"
-        p "Vamos comprar a coleira para o Bob no caminho"
+        v "Não se preocupe, já guardei e tomei o remedio"
 
         scene fundo:
             blur 40
         show filtro
+        
+        "Então, terminam tudo e saem para a escola"
+        p "Vamos comprar a coleira para o Bob no caminho"
+
         "Vocês entram em um loja e compram a coleira"
+        show pai2 
+        with dissolve
         p "Pronto, agora está charmoso de coleira"
         v "Ele é muito engraçado, ele fica curioso com as outras pessoas e fica cheirando tudo"
         p "Bem, tudo é novo para ele"
-
         p "Chegamos"
         v "Pai, você pode esperar um pouco?"
-        show pai2
         p "Hmm, claro. Mas por qual motivo?"
         v "Quero mostrar o Bob para o Henry"
         p "Então, chama ele"
@@ -666,9 +662,10 @@ label start:
         show filtro
 
         "Você vai para o patio procurando o Henry"
-        p "Então, Bob. Está se divertindo?"
         show bob at center:
             zoom 1.5
+        with dissolve
+        p "Então, Bob. Está se divertindo?"
         b "Au Au! Au!"
         "Ele fica fazendo carinho na cabeça e quando você chega, Bob já está de barriga para cima"
 
@@ -676,7 +673,7 @@ label start:
         v "Henry, esse é o Bob"
         h "Olá, senhor Steve. Oii, Bob"
         h "Que gracinha"
-        "Henry se aproximou para fazer carinho, Bob cheirou ele e deixou"
+        "Henry se aproximou para fazer carinho, Bob cheirou ele e deixou se aproximar"
 
         p "Então, está dando a hora, vão entrando"
         v "Aff, mas já? Tchau, pai. Tchau Bob"
@@ -689,6 +686,7 @@ label start:
         show henry at center:
             zoom 2
             yalign 0.5
+        with dissolve
         "Na aula, você fica fazendo uma atividade enquanto conversa com o Henry"
 
         h "Agora sempre teremos companhia, com o Max e Bob"
@@ -696,30 +694,46 @@ label start:
         h "Você vai ensinar o seu?"
         v "Acho que sim, parece divertido"
         h "E muito"
-
         "Conversa vai e vem. O intervalo chega e você entrega o bolo para o Henry"
         v "Henry, toma aqui"
         v "É da minha comemoração de aniversário"
         h "Opa, não esperava por isso. Muito obrigado"
         v "De nada :)"
         v "Vou indo nessa"
+        h "Espera, feliz aniversário"
+        v "Obrigada"
         h "Até"
+        scene fundo#:
+            #blur 40
+        show filtro
+        "Você se afasta do local indo em outra direção"
         v "Hmm, onde será que a Lin está?"
         "Você fica explorando a escola a procura dela"
         "Por sorte, você acha ela na biblioteca"
+    
+        show lin at center:
+            zoom 2
+            yalign 0.5
+        show filtro
+        with dissolve
         v "Oie, Lin"
         l "Oi"
         v "Então, eu tive uma comemoração do meu aniversário lá em casa"
         v "E eu trouxe um pedaço de bolo para você"
         l "Uau, obrigada. Não precisava"
         v "Não se preocupe"
-        
-        v "O que você está lendo?"
+        l "E como foi a festa?"
+        v "Eu recebi de presente um filhote de cachorro"
+        v "Chamei ele de Bob, eu amo ele"
+        l "Uau, que divertido ^w^"
+        l "Eu tenha uma gatinnha, chamada de Atena"
+        l "Já é grande, mas uma ótima companhia"
+        v "E o que você está lendo?"
         l "Estou lendo uma crônica"
         v "Olha, eu conheço essa, meu pai lê para mim"
         l "Bacana, né"
         v "Demais, aproveite o bolo e a leitura"
-        # jump something
+        jump seg
 
     label festa:
         with dissolve
@@ -766,15 +780,59 @@ label start:
         "Você chega rapidamente e se surpreende"
         v "Uma piscina! EBAA"
         "Aproveitam muito até o anoitecer"
-        "Onde cae no sono de tanto se divertirem"
+        "Onde caem no sono de tanto se divertirem"
 
+        scene black
         with fade
+        scene room
+        with dissolve
+        show filtro
 
-        p "Acordando"
+        p " Vamos acordando"
+        p "Tá na hora de se arrumar"
+        scene room1
+        show filtro
+        v "Ah... Que sono"
+        v "Deixa eu ver que horas são"
 
-        # 
+        scene fundo
+        with dissolve
+        show filtro
+        show cell at center:
+            yalign 0.5
 
-    # Comentar de parentes, decorações e por o Bob para dormir com o protagonista, dps contar aos colegas de classe sobre o presente
+        v "São 9h"
+        v "Ainda tenho tempo"
+        v "E essa notificação aqui? "
+        v "Hmm, não conheço tanto esse app"
+        v "Vou dar uma olhadinha"
+
+        "Depois de passar 15 min hipnotizado pelo celular, seu pai, achando estranho a demora, te chama"
+        p "FINN, desce para comer"
+        v "Já vou"
+        v "Aiai, o tempo tá voando"
+        "Enfim, você termina de se arrumar e desce para a cozinha"
+        scene cozinha2
+        with dissolve
+        show filtro
+        p "Bom, a essa hora já deve estar frio o pão"
+        v "Sem problemas"
+
+        "Após se alimentarem se preparam e saem de casa"
+
+        scene fundo:
+            blur 40
+        with dissolve
+        show filtro
+
+        v "Pai, você costuma jogar no seu celular?"
+        p "Não, é muito raro, só quando não tenho internet ou não conseguir fazer outras coisas"
+        v "Mas porque não? É tão divertido"
+        v "Não joga nem no computador?"
+
+
+
+        
 
     label  presente_celular:
         scene fundo
@@ -834,8 +892,10 @@ label start:
                 else:
                     jump festa
         
-        
-    
-    # This ends the game.
+    label seg:
+        scene fundo
+
+
+    # colocar músicas ao final do código
 
     return
