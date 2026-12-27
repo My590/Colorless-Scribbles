@@ -820,15 +820,90 @@ label start:
 
         "Após se alimentarem se preparam e saem de casa"
 
-        scene fundo:
-            blur 40
+        scene fundo
         with dissolve
         show filtro
+        show pai1
 
         v "Pai, você costuma jogar no seu celular?"
         p "Não, é muito raro, só quando não tenho internet ou não conseguir fazer outras coisas"
         v "Mas porque não? É tão divertido"
         v "Não joga nem no computador?"
+        p "Muito menos, é focado para trabalho e estudo"
+        p "É extremamente importante definir o lugar de cada coisa"
+        p "Se não, eu facilmente perderia a qualidade das minhas entregas e muito tempo"
+        v "E como você faz para se divertir então?"
+        p "Simples, além dos hobbies, o que mais me diverte é você "
+        p "A jornada, a experiência, torna tudo mais divertido"
+
+        p "Enfim, chegamos"
+        v "Tchau, pai"
+        p "Até mais tarde"
+        scene fundo:
+            blur 40
+        show filtro
+        with dissolve
+        "Na hora da aula, você presta atenção, mas passado horas, você se desconcentra e fica tentado a mexer no celular"
+        "Estava começando a ficar um barulho relatividamente alto devido a conversas aumentando"
+        "Ei, gente, prestando atenção no conteúdo da aula. Disse a professora"
+        "Henry te olha e se aproxima ainda sentado na propria carteira"
+        scene fundo
+        show henry at center:
+            zoom 2
+            yalign 0.5
+        show filtro
+        with dissolve
+
+        h "Ei, o que você está fazendo?"
+        v "Nada não. É um presentinho que ganhei"
+        h "Maneiro, mas a professora vai brigar"
+        v "É rapidinho"
+        h "Tá, né"
+        "Henry começou a rabiscar o caderno"
+        "O intervalo começou"
+        h "Então, qual a boa nova?"
+        v "Bem, ganhei isso de presente, agora vou aproveitar para jogar"
+        h "Muito legal. Eu costumo jogar em um computador apenas. É bem provavél que não vamos conseguir jogar juntos"
+        h "Se divirta, vou brincar com o pessoal. Quer vir?"
+        v "No momento não, obrigada"
+        v "Até mais"
+        h "Até"
+        "Assim, você ficou impressionado vendo postagens nas redes sociais e se divertindo em jogos casuais e de puzzle"
+        "O intervalo terminou e você nem chegou a comer ou a brincar"
+        "O dia se passou sem novidades"
+        scene cozinha2
+        with dissolve
+        show filtro
+        "Em casa, na janta, vocês conversam um pouco"
+        p "Então, como foi seu dia"
+        v "Foi bem e o seu?"
+        p "Olha, foi ótimo. Tenho conseguido lidar com muitos trabalhos de forma bem eficiênte"
+        p "Cansativo, mas vale a pena"
+        v "Hm"
+        v "Acho que vou subir daqui a pouco"
+        p "E eu vou voltar ao trabalho"
+        "Então, você não demora para subir"
+        v "Esse jogo é bem legal de empilhar gatos para conseguir o peticso"
+        v "Mas eu prefiro os quais preciso cuidar de um animalzinho, como um gato ou cachorro, dar banho, petisco e muito amor!"
+        v "São muito fofos"
+        v "Outros minigames também me chamam a atenção, tem tanta coisa para jogar, já estou ficando perdido"
+        v "Vou ver uns vídeos então..."
+        "Sua hora de dormir, chega"
+        v "hmmm, que sono, mas vou jogar só mais um pouquinho"
+        "Sua visão começa a ficar cansada"
+        "E você cai no sono"
+        with fade
+
+
+
+
+
+        
+
+
+
+
+
 
 
 
