@@ -137,7 +137,7 @@ define gui.namebox_tile = False
 ## número inteiro de pixels em relação ao lado esquerdo ou superior da caixa de
 ## texto, ou 0,5 em relação ao centro.
 define gui.dialogue_xpos = 402
-define gui.dialogue_ypos = 75
+define gui.dialogue_ypos = 85
 
 ## A largura máxima do texto da caixa de diálogo, em pixels.
 define gui.dialogue_width = 1116
