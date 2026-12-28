@@ -3,12 +3,12 @@
     # {purple} <- A customized version of one of the fire shaders to make it purple and smaller.
    
     # Premade tags for all included shaders using default settings:
-    # {ghostwrite}
+    # {ghostwrite} - não funciona
     # {burningforbigtext}
     # {burningforsmalltext}
     # {blueburnbig}
     # {blueburnsmall}
-    # {demo}
+    # {demo} - não funciona
     # {hollowglow}
     # {gradientglow}
     # {glow}

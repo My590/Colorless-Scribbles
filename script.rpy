@@ -733,6 +733,7 @@ label start:
         v "Olha, eu conheço essa, meu pai lê para mim"
         l "Bacana, né"
         v "Demais, aproveite o bolo e a leitura"
+
         jump seg
 
     label festa:
@@ -834,7 +835,7 @@ label start:
         p "Se não, eu facilmente perderia a qualidade das minhas entregas e muito tempo"
         v "E como você faz para se divertir então?"
         p "Simples, além dos hobbies, o que mais me diverte é você "
-        p "A jornada, a experiência, torna tudo mais divertido"
+        p "A experiência de te ensinar e acompanhar seu desenvolvimento, torna tudo mais divertido"
 
         p "Enfim, chegamos"
         v "Tchau, pai"
@@ -846,7 +847,7 @@ label start:
         "Na hora da aula, você presta atenção, mas passado horas, você se desconcentra e fica tentado a mexer no celular"
         "Estava começando a ficar um barulho relatividamente alto devido a conversas aumentando"
         "Ei, gente, prestando atenção no conteúdo da aula. Disse a professora"
-        "Henry te olha e se aproxima ainda sentado na propria carteira"
+        "Henry te olha e se aproxima ainda sentado na própria carteira"
         scene fundo
         show henry at center:
             zoom 2
@@ -859,23 +860,28 @@ label start:
         h "Maneiro, mas a professora vai brigar"
         v "É rapidinho"
         h "Tá, né"
-        "Henry começou a rabiscar o caderno"
+        "Henry começou a rabiscar no caderno"
         "O intervalo começou"
         h "Então, qual a boa nova?"
-        v "Bem, ganhei isso de presente, agora vou aproveitar para jogar"
+        v "Bem, ganhei isso de presente de aniversário, agora vou aproveitar para jogar"
         h "Muito legal. Eu costumo jogar em um computador apenas. É bem provavél que não vamos conseguir jogar juntos"
         h "Se divirta, vou brincar com o pessoal. Quer vir?"
         v "No momento não, obrigada"
         v "Até mais"
         h "Até"
+        scene fundo
+        with dissolve
+        show filtro
         "Assim, você ficou impressionado vendo postagens nas redes sociais e se divertindo em jogos casuais e de puzzle"
         "O intervalo terminou e você nem chegou a comer ou a brincar"
         "O dia se passou sem novidades"
+
         scene cozinha2
         with dissolve
         show filtro
+
         "Em casa, na janta, vocês conversam um pouco"
-        p "Então, como foi seu dia"
+        p "Então, como foi seu dia?"
         v "Foi bem e o seu?"
         p "Olha, foi ótimo. Tenho conseguido lidar com muitos trabalhos de forma bem eficiênte"
         p "Cansativo, mas vale a pena"
@@ -883,7 +889,12 @@ label start:
         v "Acho que vou subir daqui a pouco"
         p "E eu vou voltar ao trabalho"
         "Então, você não demora para subir"
-        v "Esse jogo é bem legal de empilhar gatos para conseguir o peticso"
+        scene room1
+        with dissolve
+        show filtro
+        # música
+
+        v "Esse jogo é bem legal de empilhar gatos para conseguir o peticos"
         v "Mas eu prefiro os quais preciso cuidar de um animalzinho, como um gato ou cachorro, dar banho, petisco e muito amor!"
         v "São muito fofos"
         v "Outros minigames também me chamam a atenção, tem tanta coisa para jogar, já estou ficando perdido"
@@ -892,21 +903,63 @@ label start:
         v "hmmm, que sono, mas vou jogar só mais um pouquinho"
         "Sua visão começa a ficar cansada"
         "E você cai no sono"
+
+        scene black
+        with dissolve
+        with fade 
+        scene room
+        show filtro
+
+        # img de filtro pior
+        # música
+        p "Bom dia, levantando"
+        v "Aahh...pai, apaga a luz"
+        v "Meus olhos estão doendo"
+        p "Tá tudo bem?"
+        v "Aham...Só preciso dormir mais"
+        p "Não sei não, você está doente?"
+        p "Posso te levar ao médico"
+        v "Não, eu...estou bem"
+        v "Só estou cansado e com muito sono"
+        p "Hmm, então levanta"
+        p "Nada de faltas, as aulas mal começaram e já que tirar folga"
+        v "Ah...não"
+        p "Vamos, vamos. O café vai esfriar"
+        "Você levanta da cama com cansaço e se arruma"
+        "A única coisa que você consegue pensar é em dormir"
+        "Mas você come o seu lanche e segue seu caminho para a escola normalmente"
+
+        scene fundo
+        show henry at center:
+            zoom 2
+            yalign 0.5
+        with dissolve
+        show filtro
+
+        "Henry te vê e se aproxima"
+        h "Opa, você está bem?"
+        v "hm, eu estou, mas que com muito sono e muito exausto"
+        h "Mas aconteceu algo?"
+        v "Você não vai acreditar, eu amei jogar alguns joguinhos online e acabou que exagerei"
+        h "Nossa"
+        h "Acho que o jeito é descansar no intervalo"
+        v "Também"
+        "A aula começa e você em 15 minutos cai no sono"
         with fade
+        # Add fundo e filtro
+        "Quando você acorda, é por conta do intervalo, mas não liga e volta a descansar"
+        "Henry, fica com outros amigos conversando e bricando"
 
+        scene fundo
+        with dissolve
+        show filtro
 
+        "Você acordou assim que o intervalo acaba"
+        v "Bem...vou tentar prestar atenção"
+        v "Mas enquanto ouço, vou rabiscar no caderno um pouco"
 
-
-
-        
-
-
-
-
-
-
-
-
+        v "Enfim a aula acabou"
+        " você diz no caminho de volta para casa"
         
 
     label  presente_celular:
