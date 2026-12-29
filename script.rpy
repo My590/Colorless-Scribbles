@@ -14,7 +14,7 @@ image henry = "Henry.png"
 image fundo = "fundo.png"
 image lin = "Lin.png"
 image lin1 = "Lin-sorrindo.png"
-image cell  = "presentes.png"
+image cell = "presentes.png"
 image bob = "presentes-dog.png"
 image toys = "toys.png"
 image manchas = "manchas.png"
@@ -25,26 +25,31 @@ image pai2 = "pai-dúvida.png"
 image filtroPior = "filtro-intenso.png"
 image monstro = "monstro.png"
 image rabiscoBob = "rabisco-bob.png"
+image rascunho = "rascunho.png"
+image monstroAberto = "quarto-aberto-monstro.png"
+image monstroFechado = "quarto-fechado-monstro.png"
+image flores = "flores.png"
+image cachorrinho = "cachorrinho.png"
+image rabiscoMonstro = "rabisco-monstro.png"
+image desconhecida = "desconhecida.png"
+image manchasSo = "manchas-só.png"
 
 define gui.name_ypos = 16
 define gui.name_xpos = 395
-
-default presente = ""
-
 define config.default_textshader = 'typewriter'
 
 define fade = Fade(0.2, 0.1, 0.2 ) # , color="#ffffff"
-# leva out_time segundos para desaparecer uma tela cheia de cores, permanece nessa tela por hold_time segundos e, em seguida, leva in_time para desaparecer na nova tela.
+# Leva out_time segundos para desaparecer uma tela cheia de cores, permanece nessa tela por hold_time segundos e leva in_time para desaparecer na nova tela
+
+default presente = ""
+default peluciaFundo = ""
 
 label start:
     scene black
     with fade
 
     play music "audio/music-relax.mp3"
-    # queue music "audio/mus_smile.mp3"
-    # stop music 
-    # noloop
-    # play sound ""  efeito sonoro
+    # queue music "audio/mus_smile.mp3", stop music, noloop, play sound "" - efeito sonoro
 
     scene room
 
@@ -96,6 +101,8 @@ label start:
 
     "Alguns minutos depois vocês estão no trajeto da escola. Ao olhar a natureza você pensa se pode voar ou escalar as paredes como os insetos. Você comenta com seu pai e ele fala de super heróis que fazem isso."
 
+    show rascunho
+    with dissolve
     "Na escola, você brinca com blocos de empilhar e um colega seu participa. Depois você está rabiscando o caderno enquanto a professora dá matéria"
     "Na volta para casa com seu pai. Continua pensando se poderia voar como os pássaros"
     "Você janta e depois assiste com seu pai um desenho. Cai no sono e ele te leva para cama"
@@ -115,9 +122,11 @@ label start:
 
     scene fundo:
         blur 40
+    show cachorrinho at center:
+        zoom 0.7
+        yalign 0.5
     with dissolve
 
-    # add img de cachorro fofo
     "No caminho da escola, você vê um cachorro fofo. Você faz carinho e continua o resto do caminho empolgado"
     v "Pai, olha o cachorro! Ele é tão fofinho!"
     v "Podemos ter um? Por favor?"
@@ -140,20 +149,28 @@ label start:
     scene fundo
     with dissolve
     with vpunch
+    with hpunch
 
     "Você ralou o joelho e começou a chorar..."
 
     play music "audio/music-tensão.mp3"
 
+    show desconhecida
+    with dissolve
+
     "Você emotivo mostra a língua para a crinça que esbarrou em você. Henry te ajuda a levantar"
     d "Ei, cuidado por onde anda"
     "Ela revirou os olhos e saiu andando"
+    scene fundo
+    with dissolve
     "Então, você decide avisar a professora. Você fica cansado e com tremores devido a situação"
 
     with vpunch
     with hpunch
 
     "Você resolve lavar o machucado e por um curativo"
+    show desconhecida
+    with dissolve
     "De repente, a garota aparece novamente. Ela te encara"
     d "Oi, me desculpa por ter esbarrado em você. Eu não queria te machucar"
     "Você se sente confuso"
@@ -170,6 +187,7 @@ label start:
             "Você continua chateado e irritado, mas logo percebe que devia pegar leve com ela"
             "Você se aproxima dela e diz que aceita o pedido de desculpas"
             
+    scene fundo
     show henry at center:
         zoom 2.5
     with dissolve
@@ -208,13 +226,12 @@ label start:
     "A figura vai até você. Você se assusta e foge. Você grita e chora"
     "Ele te pega"
 
-    with fade 
-    with dissolve
+    scene black
+    with fade
     scene fundo:
         blur 40
+    show manchasSo
     with dissolve
-    
-    show filtro
 
     play music "audio/music-nostalgico.mp3"
     stop sound
@@ -231,10 +248,19 @@ label start:
     show filtro
     with dissolve
     
-
     p "Que tal você desenhar um pouco filho? Vou preparar um lanchinho"
     v "Tá bom"
+
+    
+    scene rabiscoMonstro 
+    show filtro
+    with dissolve
     "Você pega alguns lápis e sai rabiscando em uma folha. Você pensa no que viu, sente-se com medo. Faz desenhos cada vez mais coloridos" 
+
+    scene cozinha3
+    show filtro
+    with dissolve
+    
     "Minutos depois o lanche está pronto e vocês comem juntos"
     p "Como você está se sentindo agora, filho?"
     v "Err, bem, eu acho... Mas eu estou com medo. Pai, pq o monstro veio me pegar?"
@@ -249,8 +275,8 @@ label start:
     scene black
     with fade
     scene room
-    with dissolve   
     show filtro
+    with dissolve  
 
     "É um novo dia e está ensolarado lá fora"
     "Você se arruma, toma café da manhã e vai para a escola"
@@ -258,6 +284,7 @@ label start:
     scene fundo:
         blur 40
     show filtro
+    with dissolve
         
     "Mas, seu pai fica conversando com a professora. Eles parecem preocupados."
     "Então, você observa outras crinças brincando antes da aula iniciar"
@@ -279,7 +306,10 @@ label start:
     d "E qual é o seu nome?"
     v "Finn, e o seu?"
     l "Lin"
-    #Talvez add img aqui
+    scene fundo
+    show flores
+    show filtro
+    with dissolve
     "Ela sai na frente e você a segue logo atrás. E acham flores das mais diversas cores, azuis, vermelhas, amarelas. Vocês ficam admirados"
     "Mas o tempo passa e a professora chamam vocês para a sala de aula"
 
@@ -288,7 +318,11 @@ label start:
     with dissolve
     show filtro
 
-    "Você então corre para se despetir de seu pai"
+    "Você então corre para se despedir de seu pai"
+    
+    scene rascunho
+    show filtro
+    with dissolve
     "Você presta atenção na aula, mas você acha que é entendiate. Então, começa a rabiscar em seu caderno"
 
     menu:
@@ -316,6 +350,7 @@ label start:
     "Então, vocês jantam habitualmente e deitam para dormir"
 
     label aniversario:
+        scene black
         with fade
         scene room1
         show filtro
@@ -346,8 +381,8 @@ label start:
 
     label cachorro:
         scene cozinha3
-        with dissolve
         show filtro
+        with dissolve
 
         "Você levanta rapidamente e corre para procurar seu pai"
         v "Pai! Pai! "
@@ -366,8 +401,8 @@ label start:
         "Você levanta rapidamente e corre para procurar seu pai"
 
         scene cozinha3
-        with dissolve
         show filtro
+        with dissolve
 
         v "Paii! Paii!"
         p "Bom dia, já está animado logo cedo"
@@ -384,25 +419,26 @@ label start:
 
     label café:
         scene fundo
+        show filtro
         with dissolve
         show toys
-        show filtro
-
+        
         "Você fica animado e vai para a sala brincar com as pelúcias"
-
         p "Filho, já tomou seu remédio?"
         v "Não, daqui pouco eu tomo"
         p "Não vai esquecer, viu"
 
         scene fundo:
             blur 40
-        with dissolve
         show filtro
+        with dissolve
+        
 
         "O tempo passa. E na escola, a professora fala de um projeto de jardim. E vocês vão plantar mudas de plantas. As crianças se divertem. Acham algumas lagartas e mudas já plantadas"
-
         "No caminho de casa"
+
         show pai1
+
         v "Pai, você não sabe, fiquei plantando pequenas mudas de plantas"
         p "E como foi?"
         v "Foi incrível, tinha também várias borboletas"
@@ -410,7 +446,12 @@ label start:
 
         "Ao chegar em casa vocês jantam, e ele conta uma história de dormir, você ficou animado, então ele termina e sai do quarto"
 
-        "Mas você não consegue dormir. Você fica olhando para a parede pensando em ter um [presente]. Quão legal seria ter isso. Quando você se vira. Você vê algo estranho na escuridão."  
+        scene room1
+        show filtro
+        with dissolve
+
+        "Mas você não consegue dormir. Você fica olhando para a parede pensando em ter um [presente]. Quão legal seria ter isso. Quando você se vira. Você vê algo estranho na escuridão"
+
         scene room1
         show filtroPior
         show monstro
@@ -419,12 +460,16 @@ label start:
         
         "É uma pelúcia... Mas diferente. Ele fica com olhos vermelhos. E fica maior. É assustador. Você fica agitado, com o coração batendo e a visão piorando. Você começa a soar frio"
 
+        play sound "coração-batendo.mp3"
+
         menu:
-            "Fingir dormir":  
-                "Você soa frio, treme de medo "
+            "Fingir dormir": 
+                $ peluciaFundo = "Fingir dormir"
+                play sound "coração-batendo.mp3"
+                "Você soa frio, treme de medo"
                 with vpunch
                 with hpunch
-                play sound "coração-batendo.mp3"
+
                 "{shader=jitter:u__duration=5.0:u__individual=1}Fica calmo, respira{/shader}. Você pensa e fica repetindo em sua mente"
                 "Você fecha os olhos com força e se recusa a abrir, ficando de costas para as pelúcias"
                 "E cobre os ouvidos, pois cada barulho te assusta ainda mais"
@@ -437,12 +482,18 @@ label start:
                 jump sabado                
             
             "Pedir ajuda":
+                $ peluciaFundo = "Pedir ajuda"
+
+                play sound "coração-batendo.mp3"
                 "Você fecha os olhos com força e grita:"
                 v "{shader=jitter:u__duration=5.0:u__individual=1}PAI! PAI! SOCORRO, VEM AQUI{/shader}"
                 "Ele chega rapidamente"
+
                 scene fundo
-                show filtro
+                show filtroPior
                 show pai
+                with dissolve
+
                 p "O que aconteceu? Tá tudo bem?"
                 "Ele fica visivelmente preocupado. E você começa a chorar"
                 v "{shader=jitter:u__duration=5.0:u__individual=1} Ali, era um monstro. Ele é assustador {/shader}"
@@ -451,24 +502,24 @@ label start:
                 v "{shader=jitter:u__duration=5.0:u__individual=1}Pai, não vai embora{/shader}"
                 p "Não vou a lugar algum. Você vai dormir comigo"
                 p "Calma, vai passar"
+                stop sound
                 "Ele te abraça e vocês vão dormir"
                 "Você ainda demora a dormir, mas conforme se acalma o sono vem"
                 jump sabado
 
     label sabado:
         with fade 
-
         play music "audio/music-start.mp3"
-
         scene fundo:
             blur 40
-
-        show filtro
+        show filtroPior
 
         "Você acorda sonoleto e meio cansado"
         v "Finalmente sábado!"
         v "Está próximo, enfim"
+
         show pai1
+
         p "Animado, hein?"
         v "Pronto? Vamos, vamos. Quero chegar logo ao parque"
         "Vocês tomam um café da manhã reforçado. Se arrumam para visitar o parque"
@@ -478,14 +529,14 @@ label start:
         p "Vai criar uma cidade também?"
         v "Ainda não, tenho que deixar o castelo maior"
         "Além disso, brincam de super herói e de futebol"
-        "De tarde, depois de toda diversão, você gastou tanta energia que ficou cansado, então relaxa assitindo animações"
+        "De tarde, depois de toda diversão, você gastou tanta energia que ficou cansado, então relaxa assitindo desenhos animados"
         "Então, cai no sono. Enquanto isso, seu pai fica organinzando umas coisas como a janta"
         "De noite ele chama você"
 
         scene cozinha2
+        show filtroPior
         with dissolve
 
-        show filtro
         p "Filho, vamos jantar!"
         "Você chega rapidamente na mesa"
         p "A janta de hoje será algo diferente"
@@ -501,17 +552,29 @@ label start:
 
         "Vocês terminam de jantar e vão deitar para dormir"
 
-        scene room1
-        show filtro
-        with dissolve
+        if peluciaFundo == "Fingir dormir":
+            scene monstroFechado
+            show filtroPior
+            with dissolve
+        else:
+            scene room1
+            show filtroPior
+            with dissolve
+        
         v "Ainda sinto um pouco de medo de algo acontecer na hora de dormir, mas acho que vai ficar tudo bem"
 
         scene black
         with fade
-        scene room
-        with dissolve
+        if peluciaFundo == "Fingir dormir":
+            scene monstroFechado
+            show filtro
+            with dissolve
+        else:
+            scene room1
+            show filtro
+            with dissolve
         play music "audio/music-aniversario.mp3"
-        show filtro
+        
         
         p "Parabéns para você, nessa data querida, muitas felicidades e muitos anos de vida!"
         p "Como está meu aniversariante?"
@@ -603,12 +666,17 @@ label start:
         v "TERMINEI!"
         p "Deixe-me ver como está essa obra de arte"
 
-        with dissolve 
-        show rabiscoBob
+        scene fundo
+        show rabiscoBob at center:
+            zoom 2
+            yalign 0.3
         with dissolve
 
         p "Espera, isso não é um desenho. É uma foto do Bob de tão cabrichado"
         v "Obrigado, pai"
+        scene cozinha2
+        show filtro
+        with dissolve
         v "Agora que tenho metade do bolo, posso levar para a escola?"
         v "Quero compartilhar com meus amigos"
         p "Claro que pode"
@@ -630,14 +698,12 @@ label start:
         v "Pai, o Bob pode entrar?"
         p "Molha ele só um pouquinho para refrescar"
 
-        # Papel molhado
-
         "Até a noite foi pura diversão, foram dormir cedo, pois estavam esgotados de tanto brincar"
         
         scene black
         with dissolve
         with fade 
-        scene room
+        scene monstroAberto
         show filtro
         with dissolve
 
@@ -685,12 +751,18 @@ label start:
         show filtro
 
         "Você vai para o patio procurando o Henry"
+        scene fundo
         show bob at center:
-            zoom 1.5
+            zoom 2
+            yalign 0.3
         with dissolve
+        
         p "Então, Bob. Está se divertindo?"
         b "Au Au! Au!"
-        "Ele fica fazendo carinho na cabeça e quando você chega, Bob já está de barriga para cima"
+        "Ele fica fazendo carinho na cabeça " 
+        show filtro
+        with dissolve
+        "Quando você chega, Bob já está de barriga para cima"
 
         v "Voltei!"
         v "Henry, esse é o Bob"
@@ -701,7 +773,12 @@ label start:
         p "Então, está dando a hora, vão entrando"
         v "Aff, mas já? Tchau, pai. Tchau Bob"
         h "Tchau"
-        p "Hora de voltar. Não fique trsite Bob, ainda vamos se divertir muito"
+        scene fundo
+        show bob at center:
+            zoom 2
+            yalign 0.3
+        with dissolve
+        p "Hora de voltar. Não fique triste Bob, ainda vamos se divertir muito"
         b "Au"
         
         scene fundo
@@ -726,8 +803,7 @@ label start:
         h "Espera, feliz aniversário"
         v "Obrigada"
         h "Até"
-        scene fundo#:
-            #blur 40
+        scene fundo
         show filtro
         "Você se afasta do local indo em outra direção"
         v "Hmm, onde será que a Lin está?"
@@ -779,7 +855,7 @@ label start:
         "Ele vai fazer pipoca que dura alguns minutos"
         p " Tudo pronto? Vamos assistir aquele desenho que você gosta, do menino em uma aventura com seu cachorro"
         "No meio de tantos acontecimentos, você adormece"
-        # Blur
+        with fade
         "Mas no fim, estão ambos roncando"
 
         scene fundo:
@@ -864,14 +940,17 @@ label start:
         p "Enfim, chegamos"
         v "Tchau, pai"
         p "Até mais tarde"
+
         scene fundo:
             blur 40
         show filtro
         with dissolve
+
         "Na hora da aula, você presta atenção, mas passado horas, você se desconcentra e fica tentado a mexer no celular"
         "Estava começando a ficar um barulho relatividamente alto devido a conversas aumentando"
         "Ei, gente, prestando atenção no conteúdo da aula. Disse a professora"
         "Henry te olha e se aproxima ainda sentado na própria carteira"
+
         scene fundo
         show henry at center:
             zoom 2
@@ -893,9 +972,11 @@ label start:
         v "No momento não, obrigada"
         v "Até mais"
         h "Até"
+
         scene fundo
         show filtro
         with dissolve
+
         "Assim, você ficou impressionado vendo postagens nas redes sociais e se divertindo em jogos casuais e de puzzle"
         "O intervalo terminou e você nem chegou a comer ou a brincar"
         "O dia se passou sem novidades"
@@ -913,10 +994,10 @@ label start:
         v "Acho que vou subir daqui a pouco"
         p "E eu vou voltar ao trabalho"
         "Então, você não demora para subir"
+
         scene room1
         with dissolve
         show filtro
-        # música
 
         v "Esse jogo é bem legal de empilhar gatos para conseguir os peticos"
         v "Mas eu prefiro os quais preciso cuidar de um animalzinho, como um gato ou cachorro, dar banho, petisco e muito amor!"
@@ -929,13 +1010,13 @@ label start:
         "E você cai no sono"
 
         scene black
-        with dissolve
         with fade 
         scene room
-        show filtro
+        with dissolve
+        show filtroPior
 
-        # img de filtro pior
         play music "music-nostalgico.mp3"
+
         p "Bom dia, levantando"
         v "Aahh...pai, apaga a luz"
         v "Meus olhos estão doendo"
@@ -970,7 +1051,6 @@ label start:
         v "Também"
         "A aula começa e você em 15 minutos cai no sono"
         with fade
-        # Add fundo e filtro
         "Quando você acorda, é por conta do intervalo, mas não liga e volta a descansar"
         "Henry, fica com outros amigos conversando e bricando"
 
@@ -980,12 +1060,13 @@ label start:
 
         "Você acordou assim que o intervalo acabou"
         v "Bem...vou tentar prestar atenção"
-        # add rabiscos no caderno
+        show rascunho
+        with dissolve
         v "Mas enquanto ouço, vou rabiscar no caderno um pouco"
         v "Enfim a aula acabou"
         " você diz no caminho de volta para casa"
 
-        # pedadelos ou mosntros
+        # mostrar pedadelos ou monstros
         
 
     label  presente_celular:
