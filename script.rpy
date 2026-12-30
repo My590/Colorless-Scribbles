@@ -356,7 +356,6 @@ label start:
         show filtro
         with dissolve
 
-
         v "Meu aniversário está chegando!! :D"
         v "O que será que devo pedir de aniversário?"
         v "Tem tanta coisa que posso pedir"
@@ -553,11 +552,11 @@ label start:
         "Vocês terminam de jantar e vão deitar para dormir"
 
         if peluciaFundo == "Fingir dormir":
-            scene monstroFechado
+            scene room1
             show filtroPior
             with dissolve
         else:
-            scene room1
+            scene monstroFechado
             show filtroPior
             with dissolve
         
@@ -566,13 +565,14 @@ label start:
         scene black
         with fade
         if peluciaFundo == "Fingir dormir":
-            scene monstroFechado
-            show filtro
-            with dissolve
-        else:
             scene room1
             show filtro
             with dissolve
+        else:
+            scene monstroFechado
+            show filtro
+            with dissolve
+
         play music "audio/music-aniversario.mp3"
         
         
@@ -651,6 +651,8 @@ label start:
         with dissolve
         show filtro
 
+        play music "music-relax"
+
         v "Pai, alguém mais vai vir?"
         p "...Olha, porque não vamos fazer uma competição? "
         v "Uma competição?"
@@ -703,9 +705,14 @@ label start:
         scene black
         with dissolve
         with fade 
-        scene monstroAberto
-        show filtro
-        with dissolve
+        if peluciaFundo == "Fingir dormir":
+            scene room
+            show filtro
+            with dissolve
+        else:
+            scene monstroAberto
+            show filtro
+            with dissolve
 
         p "Bom dia! Como foi a primeira noite com o Bob?"
         v "Foi bemm, descansei como nunca"
@@ -833,11 +840,74 @@ label start:
         l "Bacana, né"
         v "Demais, aproveite o bolo e a leitura"
 
-        jump seg
+        jump AindaSeg
+
+    label aindaSeg:
+        scene fundo
+    # continuar historia
+
+    label  presente_celular:
+        scene fundo
+        with dissolve
+        show filtro
+        
+        show cell at center:
+            yalign 0.5
+
+        play music "audio/music-start.mp3"
+
+        v "QUE INCRÍVEL!"
+        v "Não acredito. Achei que não iria ter um de presente"
+        p "Não é o modelo mais recente, mas ainda está na moda"
+        v "Sem problemas, é o que eu mais queria"
+        "Você abraça forte seu pai"
+        p "Opa, fico feliz que gostou"
+        p "Como vai aproveitar seu presente?"
+        v "Já sei! Já podemos tirar uma foto para marcar esse momento!"
+        "Seu pai gasta uns minutos te ensinando a ligar e configurar o dispositivo"
+        p "Prontinho, tire a foto"
+        v "Tô ajustando o ângulo. Pronto! Foto tirada"
+        v "Vamos tirar outras! Faça uma careta!"
+        v "Agora, vou gravar como está sendo meu dia"
+        v "Quero lembrar disso para sempre"
+        p "Bem, antes de fazer um diário digital, precisamos comer"
+
+        scene cozinha2
+        show filtro
+        with dissolve
+
+        "Vocês descem as escadas em direção a cozinha"
+        p "Agora, você tem escolher com cuidado, o que você prefere"
+        p "O prato servido do dia será salgado ou doce?"
+
+        menu:
+            "Doce":
+                p "Certo, temos cookies de chocolate"
+                p "Quantos você quer?"
+                v "Três! Depois eu como mais, ao longo do dia"
+                p "Espertinho"
+                "Depois de muita alegria comendo doces, ambos ficam satisfeitos"
+                
+                if presente == "cachorro":
+                    jump festaBob
+                else:
+                    jump festa
+
+            "Salgado":
+                p "Então, temos torta de frango"
+                p "Você quer um ou dois pedaços?"
+                v "Dois! Acho que é o suficiente para eu ficar safisfeito"
+                p "Certo, aqui está"
+                "Depois de bons momentos vocês terminam de se alimentar"
+                if presente == "cachorro":
+                    jump festaBob
+                else:
+                    jump festa
 
     label festa:
         with dissolve
         show filtro
+        play music "music-tensão.mp3"
 
         p "Filho, antes de comermos bolos e outros doces"
         p "Qual desejo você faria na hora de sobrar a vela?"
@@ -855,23 +925,30 @@ label start:
         "Ele vai fazer pipoca que dura alguns minutos"
         p " Tudo pronto? Vamos assistir aquele desenho que você gosta, do menino em uma aventura com seu cachorro"
         "No meio de tantos acontecimentos, você adormece"
-        with fade
-        "Mas no fim, estão ambos roncando"
 
+        with fade
         scene fundo:
             blur 40
-        show filtro
         with dissolve
+
+        "Mas no fim, estão ambos roncando"
 
         "Seu pai acorda no susto, suando. Era um pesadelo"
         "De qual tipo? Bem, eram doces lembranças do nascimento de Finn, mas algo deu errado"
         "Ele ainda lembrava dela, sua mãe. Querida Elen..."
+
         show pai2
         with dissolve
+        play music "music-relax.mp3"
+
         p "Ah, está muito quente hoje"
         p "Já sei"
         "Ele vai mexer em algumas coisas até tudo ficar pronto"
         p "Acho que ficou bom"
+
+        show filtro
+        with dissolve
+
         p "Filho, vamos acordando"
         v "Awn...?"
         p "Aqui está sorvete com bolo"
@@ -885,14 +962,29 @@ label start:
 
         scene black
         with fade
-        scene room
-        show filtro
-        with dissolve
+        if peluciaFundo == "Fingir dormir":
+            scene room
+            show filtro
+            with dissolve
+        else:
+            scene monstroAberto
+            show filtro
+            with dissolve
 
-        p " Vamos acordando"
+        p "Vamos acordando"
         p "Tá na hora de se arrumar"
-        scene room1
-        show filtro
+
+        scene black
+        with fade
+        if peluciaFundo == "Fingir dormir":
+            scene room1
+            show filtro
+            with dissolve
+        else:
+            scene monstroFechado
+            show filtro
+            with dissolve
+
         v "Ah... Que sono"
         v "Deixa eu ver que horas são"
 
@@ -995,11 +1087,18 @@ label start:
         p "E eu vou voltar ao trabalho"
         "Então, você não demora para subir"
 
-        scene room1
-        with dissolve
+        if peluciaFundo == "Fingir dormir":
+            scene room1
+            show filtro
+            with dissolve
+        else:
+            scene monstroFechado
+            show filtro
+            with dissolve
+
         show filtro
 
-        v "Esse jogo é bem legal de empilhar gatos para conseguir os peticos"
+        v "Esse jogo é bem legal de empilhar gatos para conseguir os pesticos"
         v "Mas eu prefiro os quais preciso cuidar de um animalzinho, como um gato ou cachorro, dar banho, petisco e muito amor!"
         v "São muito fofos"
         v "Outros minigames também me chamam a atenção, tem tanta coisa para jogar, já estou ficando perdido"
@@ -1011,9 +1110,14 @@ label start:
 
         scene black
         with fade 
-        scene room
-        with dissolve
-        show filtroPior
+        if peluciaFundo == "Fingir dormir":
+            scene room
+            show filtroPior
+            with dissolve
+        else:
+            scene monstroAberto
+            show filtroPior
+            with dissolve
 
         play music "music-nostalgico.mp3"
 
@@ -1038,7 +1142,7 @@ label start:
         show henry at center:
             zoom 2
             yalign 0.5
-        show filtro
+        show filtroPior
         with dissolve
 
         "Henry te vê e se aproxima"
@@ -1056,81 +1160,17 @@ label start:
 
         scene fundo
         with dissolve
-        show filtro
+        show filtroPior
 
         "Você acordou assim que o intervalo acabou"
         v "Bem...vou tentar prestar atenção"
         show rascunho
+        show filtroPior
         with dissolve
         v "Mas enquanto ouço, vou rabiscar no caderno um pouco"
         v "Enfim a aula acabou"
         " você diz no caminho de volta para casa"
 
         # mostrar pedadelos ou monstros
-        
-
-    label  presente_celular:
-        scene fundo
-        with dissolve
-        show filtro
-        
-        show cell at center:
-            yalign 0.5
-
-        play music "audio/music-start.mp3"
-
-        v "QUE INCRÍVEL!"
-        v "Não acredito. Achei que não iria ter um de presente"
-        p "Não é o modelo mais recente, mas ainda está na moda"
-        v "Sem problemas, é o que eu mais queria"
-        "Você abraça forte seu pai"
-        p "Opa, fico feliz que gostou"
-        p "Como vai aproveitar seu presente?"
-        v "Já sei! Já podemos tirar uma foto para marcar esse momento!"
-        "Seu pai gasta uns minutos te ensinando a ligar e configurar o dispositivo"
-        p "Prontinho, tire a foto"
-        v "Tô ajustando o ângulo. Pronto! Foto tirada"
-        v "Vamos tirar outras! Faça uma careta!"
-        v "Agora, vou gravar como está sendo meu dia"
-        v "Quero lembrar disso para sempre"
-        p "Bem, antes de fazer um diário digital, precisamos comer"
-
-        scene cozinha2
-        show filtro
-        with dissolve
-
-        "Vocês descem as escadas em direção a cozinha"
-        p "Agora, você tem escolher com cuidado, o que você prefere"
-        p "O prato servido do dia será salgado ou doce?"
-
-        menu:
-            "Doce":
-                p "Certo, temos cookies de chocolate"
-                p "Quantos você quer?"
-                v "Três! Depois eu como mais, ao longo do dia"
-                p "Espertinho"
-                "Depois de muita alegria comendo doces, ambos ficam satisfeitos"
-                
-                if presente == "cachorro":
-                    jump festaBob
-                else:
-                    jump festa
-
-            "Salgado":
-                p "Então, temos torta de frango"
-                p "Você quer um ou dois pedaços?"
-                v "Dois! Acho que é o suficiente para eu ficar safisfeito"
-                p "Certo, aqui está"
-                "Depois de bons momentos vocês terminam de se alimentar"
-                if presente == "cachorro":
-                    jump festaBob
-                else:
-                    jump festa
-        
-    label seg:
-        scene fundo
-    # continuar historia
-
-    # colocar músicas ao final do código
 
     return

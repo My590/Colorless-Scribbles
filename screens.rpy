@@ -371,9 +371,14 @@ screen main_menu():
 
             text "[config.name!t]":
                 style "main_menu_title"
+                color "#e42727"
+                size 58
+                yoffset -16
 
             text "[config.version]":
                 style "main_menu_version"
+                yoffset -10
+                color "#e42727"
 
 
 style main_menu_frame is empty
