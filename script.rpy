@@ -1,12 +1,12 @@
 ﻿define p = Character("Pai")
-define v = Character("Você", color="#fca729")
+define v = Character("Você", color="#fa3232")
 define d = Character("Desconhecido")
 define h = Character("Henry")
 define b = Character("Bob")
 define l = Character("Lin")
 
-image room = "quarto-porta-aberta.png"
-image room1 = "quarto-porta-fechada.png"
+image quarto-porta-aberta = "quarto-porta-aberta.png"
+image quarto-porta-fechada = "quarto-porta-fechada.png"
 image cozinha1 = "cozinha-normal.png"
 image cozinha2 = "cozinha-pai.png"
 image cozinha3 = "cozinha-pai-serio.png"
@@ -42,7 +42,7 @@ define fade = Fade(0.2, 0.1, 0.2 ) # , color="#ffffff"
 # Leva out_time segundos para desaparecer uma tela cheia de cores, permanece nessa tela por hold_time segundos e leva in_time para desaparecer na nova tela
 
 default presente = ""
-default peluciaFundo = ""
+default peluciaNoFundo = ""
 
 label start:
     scene black
@@ -51,12 +51,12 @@ label start:
     play music "audio/music-relax.mp3"
     # queue music "audio/mus_smile.mp3", stop music, noloop, play sound "" - efeito sonoro
 
-    scene room
+    scene quarto-porta-aberta
 
     p "Bom dia, dorminhoco. Hora de se arrumar para a escola"
     v "Awn... Já vou"
 
-    scene room1
+    scene quarto-porta-fechada
 
     "Você se levanta um pouco sonolento"
     v "Que roupa eu coloco? Hmmm"
@@ -110,12 +110,12 @@ label start:
     scene black
     with dissolve
     with fade
-    scene room
+    scene quarto-porta-aberta
     with dissolve
 
     p "Opa, vamos acordando. É um novo dia"
 
-    scene room1
+    scene quarto-porta-fechada
     with dissolve
 
     "Você segue a rotina de se arrumar, tomar café da manhã e ir para a escola"
@@ -203,15 +203,17 @@ label start:
     p "Mas fico contente que está tudo bem agora. Fico admirando que vocês tenham se resolvido rápido."
     p "Na minha época, eu não tinha essa maturidade. Facilmente eu teria me metindo em encrencas. Fico feliz que você tenha aprendido a lidar com isso"
     p "Qualquer coisa, estou aqui sempre que precisar"
-    scene room
+
+    scene quarto-porta-aberta
     with dissolve
+
     p "Bem, já que jantamos está na hora de dormir, bom descanso"
     v "Boa noite, papai. Até amanhã"
     p "Boa noite, filho"
 
     scene black
     with fade
-    scene room
+    scene quarto-porta-aberta
     show manchas
     with dissolve
 
@@ -251,7 +253,6 @@ label start:
     p "Que tal você desenhar um pouco filho? Vou preparar um lanchinho"
     v "Tá bom"
 
-    
     scene rabiscoMonstro 
     show filtro
     with dissolve
@@ -263,7 +264,7 @@ label start:
     
     "Minutos depois o lanche está pronto e vocês comem juntos"
     p "Como você está se sentindo agora, filho?"
-    v "Err, bem, eu acho... Mas eu estou com medo. Pai, pq o monstro veio me pegar?"
+    v "Err, bem, eu acho... Mas eu estou com medo. Pai, por que o monstro veio me pegar?"
     p "Olha, filho, você apresenta uma condição peculiar que afeta sua visão"
     p "Assim, você acaba por ver coisas distocidas, por agora, os monstros não vão aparecer"
     v "Mas vou ficar bem??"
@@ -274,7 +275,7 @@ label start:
 
     scene black
     with fade
-    scene room
+    scene quarto-porta-aberta
     show filtro
     with dissolve  
 
@@ -352,7 +353,7 @@ label start:
     label aniversario:
         scene black
         with fade
-        scene room1
+        scene quarto-porta-fechada
         show filtro
         with dissolve
 
@@ -379,7 +380,7 @@ label start:
 
 
     label cachorro:
-        scene cozinha3
+        scene 3
         show filtro
         with dissolve
 
@@ -445,13 +446,13 @@ label start:
 
         "Ao chegar em casa vocês jantam, e ele conta uma história de dormir, você ficou animado, então ele termina e sai do quarto"
 
-        scene room1
+        scene quarto-porta-fechada
         show filtro
         with dissolve
 
         "Mas você não consegue dormir. Você fica olhando para a parede pensando em ter um [presente]. Quão legal seria ter isso. Quando você se vira. Você vê algo estranho na escuridão"
 
-        scene room1
+        scene quarto-porta-fechada
         show filtroPior
         show monstro
         with dissolve
@@ -463,7 +464,7 @@ label start:
 
         menu:
             "Fingir dormir": 
-                $ peluciaFundo = "Fingir dormir"
+                $ peluciaNoFundo = "Fingir dormir"
                 play sound "coração-batendo.mp3"
                 "Você soa frio, treme de medo"
                 with vpunch
@@ -474,14 +475,14 @@ label start:
                 "E cobre os ouvidos, pois cada barulho te assusta ainda mais"
                 stop sound
                 "Depois de longos minutos, devido ao nervoso e cansaço, você adormece"
-                scene room1
+                scene quarto-porta-fechada
                 show filtroPior
                 with dissolve
                 "Mas de manhãzinha, você acorda e vai pedir para dormir com seu pai"
                 jump sabado                
             
             "Pedir ajuda":
-                $ peluciaFundo = "Pedir ajuda"
+                $ peluciaNoFundo = "Pedir ajuda"
 
                 play sound "coração-batendo.mp3"
                 "Você fecha os olhos com força e grita:"
@@ -551,8 +552,8 @@ label start:
 
         "Vocês terminam de jantar e vão deitar para dormir"
 
-        if peluciaFundo == "Fingir dormir":
-            scene room1
+        if peluciaNoFundo == "Fingir dormir":
+            scene quarto-porta-fechada
             show filtroPior
             with dissolve
         else:
@@ -564,8 +565,8 @@ label start:
 
         scene black
         with fade
-        if peluciaFundo == "Fingir dormir":
-            scene room1
+        if peluciaNoFundo == "Fingir dormir":
+            scene quarto-porta-fechada
             show filtro
             with dissolve
         else:
@@ -705,8 +706,8 @@ label start:
         scene black
         with dissolve
         with fade 
-        if peluciaFundo == "Fingir dormir":
-            scene room
+        if peluciaNoFundo == "Fingir dormir":
+            scene quarto-porta-aberta
             show filtro
             with dissolve
         else:
@@ -840,11 +841,67 @@ label start:
         l "Bacana, né"
         v "Demais, aproveite o bolo e a leitura"
 
-        jump AindaSeg
+        scene fundo 
+        show filtro
+        show henry at center:
+            zoom 2
+            yalign 0.5
+        with dissolve
 
-    label aindaSeg:
+        "Você volta para brincar com o Henry, assim tendo a sensação que o intervalo acabou rápido"
+        h "Então, agora que temos nossos pets, que tal a gente passear com eles esse sábado?"
+        v "Claro, vai ser muito interessante"
+        v "Você já tem algum brinquedo para cachorro?"
+        h "Sim, tenho algumas bolinhas para ele morder e uma casinha grande para ele também"
+        v "Hm, ainda tenho que pensar nisso"
+
         scene fundo
-    # continuar historia
+        show filtro
+        show bob at center:
+            zoom 2
+            yalign 0.5
+        with dissolve
+        "De volta em casa, você brinca um pouco com Bob assim que o vê"
+        "Ele te recebe pulando em suas pernas e balançando o rabinho"
+        v "Opa, amigão"
+        v "Estava com saudade? Fiquei esperando o dia inteiro para te ver"
+        "Diz isso enquanto faz carinho"
+
+        scene fundo
+        show pai1
+        show filtro
+        with dissolve
+        p "Chegou, filho, foi tudo bem hoje?"
+        v "Claro, foi uma maravilha"
+        v "Eu estava conversando com o Henry, se podemos sair juntos para o parque sabádo junto com nossos cachorros"
+        p "Bacana, marca um horário com ele, pode ser no parque que geralmente vamos"
+        v "Certo. Estou com uma fome hoje"
+        p "Já tá hora de comer mesmo"
+
+        scene cozinha2
+        show filtro
+        with dissolve
+
+        "Na janta vocês comentam do que precisam comprar para o Bob"
+        p "Ele ainda tá se adaptando, cheio de energia"
+        v "Realmente, daqui a pouco vai começar a morder o chinelo"
+        v "Terminei a refeição, vou tentar estudar um pouco"
+        v "Vamos Bob"
+        "Ele ouve e sobe junto com você"
+
+        if peluciaNoFundo == "Fingir dormir":
+            scene quarto-porta-fechada
+            show filtro
+            with dissolve
+        else:
+            scene monstroFechado
+            show filtro
+            with dissolve
+
+        "Assim, você estuda por um tempo com seus livros"
+        "E adormece com seu cachorro ao lado"
+        
+        jump terca
 
     label  presente_celular:
         scene fundo
@@ -962,8 +1019,8 @@ label start:
 
         scene black
         with fade
-        if peluciaFundo == "Fingir dormir":
-            scene room
+        if peluciaNoFundo == "Fingir dormir":
+            scene quarto-porta-aberta
             show filtro
             with dissolve
         else:
@@ -976,8 +1033,8 @@ label start:
 
         scene black
         with fade
-        if peluciaFundo == "Fingir dormir":
-            scene room1
+        if peluciaNoFundo == "Fingir dormir":
+            scene quarto-porta-fechada
             show filtro
             with dissolve
         else:
@@ -1087,8 +1144,8 @@ label start:
         p "E eu vou voltar ao trabalho"
         "Então, você não demora para subir"
 
-        if peluciaFundo == "Fingir dormir":
-            scene room1
+        if peluciaNoFundo == "Fingir dormir":
+            scene quarto-porta-fechada
             show filtro
             with dissolve
         else:
@@ -1110,8 +1167,8 @@ label start:
 
         scene black
         with fade 
-        if peluciaFundo == "Fingir dormir":
-            scene room
+        if peluciaNoFundo == "Fingir dormir":
+            scene quarto-porta-aberta
             show filtroPior
             with dissolve
         else:
@@ -1164,13 +1221,124 @@ label start:
 
         "Você acordou assim que o intervalo acabou"
         v "Bem...vou tentar prestar atenção"
-        show rascunho
+
+        scene rascunho
         show filtroPior
         with dissolve
+        
         v "Mas enquanto ouço, vou rabiscar no caderno um pouco"
         v "Enfim a aula acabou"
         " você diz no caminho de volta para casa"
 
-        # mostrar pedadelos ou monstros
+        scene cozinha2
+        show filtroPior
+        with dissolve
 
+        v "Cheguei"
+        p "Opa, a janta está pronta"
+        v "Certo, vou comer rapidinho"
+        p "Hoje tem salada com bastante vegetais"
+        v "Muito bom"
+        v "Pai, você pode ler para mim hoje?"
+        p "Hm, posso sim. Vai querer uma história nova?"
+        v "Pode ser"
+
+        "Após terminarem a janta, seu pai procura o livro, então, se senta em sua cama para ler "
+
+        if peluciaNoFundo == "Fingir dormir":
+            scene quarto-porta-fechada
+            show filtroPior
+            with dissolve
+        else:
+            scene monstroFechado
+            show filtroPior
+            with dissolve
+
+        p "Então, inicia-se o conto sobre um jovem artista, que sempre quis deixar o mundo mais colorido"
+        p "A sua jornada inícia em um busca de criar rascunhos para ter o mundo em sua melhor versão"
+        p "Além disso, ele buscava fabricar a tinta perfeita"
+        p "Assim, ele coletava frutas, flores e quaisquer recursos que mudessem dar cor ao mundo"
+        p "Sempre em busca de novas cores, de cores mais brilhantes, mais claras e muito mais expressivas"
+        p "Ele tentou se juntar a um ateliê de alta permormace para conseguir entender as técnicas de cores e composição. Porém o ateliê jamais aceitaria alguém que buscasse deixar as obras mais coloridas, sem padrão ou propósito"
+        p "A perfeição era o meio e o fim para o renomado ateliê"
+        v "Espera, como isso funciona?"
+        p "Bem, pelo que sei o mundo ou as cores seguem padrões monocromático seguindo por rígidas regras na sua composição"
+        p "Isso serviria para estabelecer ordem e beleza. Aquilo que não segue um padrão, é desorganizado e um caos"
+        p "Para eles, um desleixo, isso seria inaceitável"
+        p "E de mesma forma, não seria qualquer um que poderia ser um artista 'de verdade'. Afinal, se você rabisca qualquer coisa, não é arte"
+        p "Assim o mais comum para crianças e iniciantes, é fazer rabiscos sem cores"
+        v "Quanta regra...Vamos parar por aqui"
+        p "Certo, boa noite"
+        v "Boa noite, pai"
+
+        "Assim, você pensa em jogar um pouquinho"
+
+        scene fundo
+        show filtroPior
+        show cell at center:
+            zoom 1.3
+            yalign 0.3
+        with dissolve
+
+        v "Hmm, o que será que temos de novo?"
+        v "Epa, uma mensagem?"
+        d "\"Oi. Personagem maneiro\" "
+        d "\"Mas... esse não vale a pena, não dá muitos pontos\" "
+        v "...Que?"
+        v "Outros personagens retornam mais pontos?" 
+        v "Quem é esse cara, para início de conversa?"
+        d "\"Aceita uma partida?\" "
+
+        menu:
+            "Ignorar":
+                v "Que aleatório...Cara esquisito"
+                v "Vou voltar a jogar meus joguinhos offline"
+
+                "Você passa uns minutos jogando e depois dorme devido ao fato de passar quase a noite inteira jogando"
+
+                jump terca
+
+
+            "Aceitar proposta":
+                v "\"Claro. Mas antes, quem é você?\" - mensagem enviada"
+                d "\" Hm, pode me chamar de Shell. E o seu nome é qual?\" "
+                v "\" Sou o Bash\" - mensagem enviada "
+                d "\" Qual o seu user?\" "
+                v " \" É {cthonic} 01Bash01 {/cthonic}\" - mensagem enviada"
+                d " \" Beleza, já vou mandar convite\" "
+                "Minutos depois, você recebe e aceita o convite no joguinho de tiro"
+                "Você observa que ele joga bem"
+                v "Com itens raros fica fácil se bom assim"
+                "Você se diverte muito, meio desconfiado de Shell"
+                v "Ás vezes parece até que ele está roubando"
+                v "Atravessando paredes e bugando tudo"
+                v "\" Como você faz isso, Shell? \" - mensagem enviada "
+                d "\"Ah, aprendi com um conhecido meu. Ele entende dessas coisas\" "
+                d "\" Eu não entendo disso, não sei explicar \" "
+                d "\" Veja tutoriais e aí você vai conseguir fazer igual eu\""
+                d "\" Tipo esse aqui: http://{flipped}WhatAreYouDoing?{/flipped}\""
+                v "\" Tá, vou ver isso depois\" - mensagem enviada"
+                v "Enfim, relaxar um pouquinho"
+
+                jump terca
+
+            "Recusar proposta":
+                v "\"Oi, quem é você? \" - mensagem enviada " 
+                v "\"E não, sem partida \" - mensagem enviada "
+                d "\"Mas porque não? Não quer evoluir para pegar armas e personagens raros? \" "
+                v "\"Nah, tem coisa mais interessante para fazer \" "
+                v "Vou bloquear ele"
+                v "Feito. Cara suspeito..."
+                v "Chega por hoje, vou tirar um cochilo que estou com sono"
+
+                jump terca
+
+    label terca:
+        with fade 
+        scene black 
+        with dissolve
+
+        "Obrigada por jogar"
+        "Espero que tenha aproveitado"
+        "{glow} Fim {/glow}"
     return

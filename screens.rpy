@@ -765,6 +765,12 @@ screen preferences():
                 ## ser adicionadas aqui para acrescentar outras preferências
                 ## definidas pelo criador.
 
+            textbutton "Português":
+                action Language(None)
+
+            textbutton "English":
+                action Language("english")
+
             null height (4 * gui.pref_spacing)
 
             hbox:
