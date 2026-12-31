@@ -43,3 +43,8 @@ Link: [Colorless Scribbles on Itch.io]( https://anelim-perfil.itch.io/colorless-
 
 <img width="1239" height="689" alt="Scene in the kitchen" src="https://github.com/user-attachments/assets/d5637ffa-f827-4bd9-b961-319dd188e2a8" />
 It is available to play in the browser for both mobile and computer. Available in Portuguese and English. 
+
+### Inspirations
+- Omori
+- Goodnight Punpun
+- FNAF 4
