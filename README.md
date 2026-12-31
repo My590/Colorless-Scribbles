@@ -29,6 +29,9 @@ I would say that when an error appears it is relatively very intuitive to unders
 You can find interesting options in itch.io or change the code as you wish.
 - Create your game and finally make an executable of your preference
 
+### Use of Artificial Intelligence
+I used Artificial Intelligence only to translate the original dialogue that would have been from Portuguese to English. The dialogues, programming, visual design etc were taken by me.
+
 ### How to run?
 I'm not sure, but I imagine it goes like this:
 - Fork the project
