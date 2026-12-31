@@ -30,6 +30,9 @@ You can find interesting options in itch.io or change the code as you wish.
 - Create your game and finally make an executable of your preference
 
 ### How to run?
+I'm not sure, but I imagine it goes like this:
+- Fork the project
+- Once you have it on your machine, open it with the Renpy app and run the project. This way you will have it working on your machine and you will have the option to modify the code
 
 
 ### Project demonstration
